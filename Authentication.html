@@ -73,15 +73,27 @@
     </header>
 
     <h1 style="text-align: center; padding: 100px;">
-        A work in progress <br>
-        Please go back to different page
-        
+        Authorized Users Only 
     </h1>
-        <div class="col-md-12">
+
+    <!--authentication-->
+    <form id="loginForm" style="text-align: center;">
+        <label for="pwd" style="text-align: center;"> Enter: </label>
+        <input style="text-align: center;" type="text" id="pwd" name="password" placeholder="Enter Password" required>
+        <button type="submit">Log In </button>
+        <p id="error" style="color:red; text-align: center;"></p>
+    </form>    
+
+    <!--Hidden Info-->
+    <div id="secret" style="display: none; text-align: center;">
+        <a href="test.html">test</a>
+    </div>
+
+    <div class="col-md-12">
         <div class="center">
             <img src="favicon.ico" height="200px">
         </div>
-        </div>
+    </div>
 
     </div>
     <!--main wrapper-->
@@ -111,5 +123,20 @@
 <script src="js/owl.carousel.min.js"></script>
 <!--theme script-->
 <script src="js/scripts.js"></script>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault(); // stop the form from posting to a server
+    const pwd = document.getElementById("pwd").value;
+    if (pwd === "test") {
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("secret").style.display = "block";
+        (document.getElementById("error").textContent = "");
+    } else {
+        (document.getElementById("error").textContent = "Wrong password");
+        document.getElementById("secret").style.display = "none";
+    }
+});
+</script>
 </body>
 </html>
